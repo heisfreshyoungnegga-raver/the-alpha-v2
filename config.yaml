@@ -1,0 +1,161 @@
+alpha:
+  version: "2.0.0"
+  data_dir: "~/.alpha"
+  log_level: "INFO"
+  debug: false
+
+relay:
+  enabled: true
+  max_sessions: 100
+  session_timeout_minutes: 30
+  switch_cooldown_seconds: 10
+  context_window: 20
+  circuit_breaker_threshold: 5
+  circuit_breaker_reset_seconds: 60
+
+llm:
+  default_provider: "ollama"
+  default_model: "llama3.2:3b"
+  fallback_model: "llama3.2:1b"
+  temperature: 0.7
+  max_tokens: 2048
+  timeout_seconds: 30
+  providers:
+    ollama:
+      base_url: "http://localhost:11434"
+      api_type: "ollama"
+    openai:
+      api_key: ""
+      base_url: ""
+      api_type: "openai"
+    anthropic:
+      api_key: ""
+      api_type: "anthropic"
+    litellm_proxy:
+      base_url: "http://localhost:4000"
+      api_key: ""
+      api_type: "litellm"
+
+voice:
+  enabled: true
+  wake_word: "hey_alpha"
+  wake_confidence: 0.7
+  vad_threshold: 0.5
+  vad_min_speech_duration_ms: 300
+  vad_min_silence_duration_ms: 500
+  stt_model: "moonshine/tiny"
+  tts_model: "kokoro-82m"
+  noise_reduction: true
+  noise_model: "deepfilternet3"
+  sample_rate: 16000
+  channels: 1
+  chunk_duration_ms: 100
+  input_device: null
+  output_device: null
+  listen_timeout_seconds: 10
+  pre_fetch_context: true
+  inner_monologue: true
+
+automation:
+  enabled: true
+  default_delay_ms: 500
+  safety_confirm_tier: "REVIEW"
+  max_retries: 3
+  browser:
+    headless: false
+    default_timeout_ms: 10000
+    stealth_mode: true
+
+security:
+  vault:
+    algorithm: "AES-256-GCM"
+    key_iterations: 600000
+    auto_lock_minutes: 15
+  identity:
+    voice_auth_threshold: 0.75
+    default_tier: "STANDARD"
+    tiers:
+      STANDARD:
+        max_automation_steps: 5
+        requires_confirm: false
+      REVIEW:
+        max_automation_steps: 20
+        requires_confirm: true
+      TRUSTED:
+        max_automation_steps: 100
+        requires_confirm: false
+      ADMIN:
+        max_automation_steps: -1
+        requires_confirm: false
+  lockdown:
+    max_failures: 3
+    lockout_duration_minutes: 30
+    password_recovery: true
+  rate_limit:
+    max_commands_per_minute: 30
+    max_commands_per_hour: 200
+  anti_spoofing:
+    enabled: false
+    model: "aasist"
+    threshold: 0.5
+  audio_forensics:
+    enabled: false
+    watermark_detection: true
+
+vision:
+  enabled: true
+  capture_fps: 5
+  omniparser_model: "omniparser-v2"
+  uia_enabled: true
+  click_confidence: 0.8
+  guide_overlay: true
+  guide_color: "#00FF00"
+  bezier_duration_ms: 300
+  voice_sync_delay_ms: 150
+
+memory:
+  enabled: true
+  mem0_enabled: true
+  graphiti_enabled: true
+  knowledge_store: "sqlite"
+  watch_learn: true
+  max_recordings: 50
+  poison_scan: true
+  gdpr_compliant: true
+
+adaptation:
+  enabled: false
+  refinement_interval_minutes: 60
+  mental_model_graduation_steps: 5
+  max_strategies_per_task: 10
+  fts5_search: true
+
+storage:
+  max_db_size_mb: 500
+  screenshot_retention_days: 7
+  audio_retention_days: 3
+  log_retention_days: 30
+  cleanup_interval_hours: 6
+  forensic_retention_days: 90
+
+monitoring:
+  metrics_enabled: true
+  metrics_port: 9090
+  health_check_interval_seconds: 30
+  performance_logging: true
+
+frontend:
+  port: 5173
+  theme: "dark"
+  kids_mode: false
+  orb_idle_color: "#4A90D9"
+  orb_listening_color: "#00E676"
+  orb_processing_color: "#FF9800"
+  orb_speaking_color: "#E040FB"
+  orb_error_color: "#FF1744"
+
+api:
+  ws_port: 8765
+  http_port: 8732
+  auth_token: ""
+  cors_origins: ["http://localhost:5173"]
