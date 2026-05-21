@@ -17,6 +17,7 @@ class TestKnowledgeStore:
         await vault.initialize()
         tmp = tempfile.mkdtemp()
         from src.core.database import Database
+
         db = Database(Path(tmp) / "test.db")
         await db.connect()
         await db.migrate()

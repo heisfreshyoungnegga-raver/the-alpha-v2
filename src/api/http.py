@@ -1,3 +1,4 @@
+import asyncio
 from typing import Any
 
 import uvicorn
@@ -200,15 +201,24 @@ class HTTPServer:
             return {"success": True}
 
     async def start(self) -> None:
-        config = uvicorn.Config(
-            self._app,
-            host="127.0.0.1",
-            port=self._config.http_port,
-            log_level="info",
-        )
-        self._server = uvicorn.Server(config)
-        await self._server.serve()
+        try:
+            config = uvicorn.Config(
+                self._app,
+                host="127.0.0.1",
+                port=self._config.http_port,
+                log_level="info",
+            )
+            self._server = uvicorn.Server(config)
+            await self._server.serve()
+        except (OSError, SystemExit):
+            import logging
+
+            logging.warning(f"Port {self._config.http_port} in use, HTTP server not started")
 
     async def stop(self) -> None:
         if self._server:
-            await self._server.shutdown()
+            try:
+                self._server.should_exit = True
+                await asyncio.sleep(0.1)
+            except Exception:
+                pass

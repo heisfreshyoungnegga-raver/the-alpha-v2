@@ -22,13 +22,17 @@ class WebSocketServer:
         self._voice_pipeline = voice
 
     async def start(self) -> None:
-        self._running = True
-        self._server = await websockets.serve(
-            self._handle_client,
-            self._host,
-            self._port,
-        )
-        logging.info(f"WebSocket server started on ws://{self._host}:{self._port}")
+        try:
+            self._running = True
+            self._server = await websockets.serve(
+                self._handle_client,
+                self._host,
+                self._port,
+            )
+            logging.info(f"WebSocket server started on ws://{self._host}:{self._port}")
+        except OSError:
+            logging.warning(f"Port {self._port} in use, WebSocket server not started")
+            self._running = False
 
     async def _handle_client(self, websocket: Any) -> None:
         self._clients.add(websocket)

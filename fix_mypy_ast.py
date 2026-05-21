@@ -1,9 +1,9 @@
 """AST-based fixer for mypy --strict errors."""
+
 import ast
 import re
 import sys
 from pathlib import Path
-from typing import Any
 
 
 def add_return_none(source: str) -> str:
@@ -25,12 +25,12 @@ def add_return_none(source: str) -> str:
 
         # Check if this is a function definition
         def_match = re.match(
-            r'^(\s*)(?:async\s+)?def\s+(\w+)\s*\((.*?)\)\s*:\s*(#.*)?$',
+            r"^(\s*)(?:async\s+)?def\s+(\w+)\s*\((.*?)\)\s*:\s*(#.*)?$",
             stripped,
         )
         if not def_match:
             # Try multi-line def
-            if re.match(r'^(\s*)(?:async\s+)?def\s+\w+\s*\(', stripped):
+            if re.match(r"^(\s*)(?:async\s+)?def\s+\w+\s*\(", stripped):
                 # Multi-line def - find the closing paren and colon
                 full_def = line
                 j = i + 1
@@ -43,11 +43,11 @@ def add_return_none(source: str) -> str:
                     # Found closing paren, check if it has ->
                     if "->" not in full_def:
                         # Add -> None before the colon
-                        last_line = lines[j-1]
+                        last_line = lines[j - 1]
                         if last_line.rstrip().endswith(":"):
-                            lines[j-1] = last_line.rstrip()[:-1] + " -> None:"
+                            lines[j - 1] = last_line.rstrip()[:-1] + " -> None:"
                         elif last_line.rstrip().endswith("):"):
-                            lines[j-1] = last_line.rstrip()[:-2] + ") -> None:"
+                            lines[j - 1] = last_line.rstrip()[:-2] + ") -> None:"
                     i = j
                     continue
             result.append(line)
@@ -55,7 +55,7 @@ def add_return_none(source: str) -> str:
             continue
 
         indent, name, params, comment = def_match.groups()
-        indent_str = line[:len(line) - len(line.lstrip())]
+        indent_str = line[: len(line) - len(line.lstrip())]
 
         # Check if already has return annotation
         if "->" in line:
@@ -68,7 +68,13 @@ def add_return_none(source: str) -> str:
         body_lines = []
         k = i + 1
         while k < len(lines):
-            if lines[k].strip() and not lines[k].startswith((" " * (len(indent_str) + 4), "\t" * (len(indent_str) + 1))) and not lines[k].strip().startswith("#"):
+            if (
+                lines[k].strip()
+                and not lines[k].startswith(
+                    (" " * (len(indent_str) + 4), "\t" * (len(indent_str) + 1))
+                )
+                and not lines[k].strip().startswith("#")
+            ):
                 if lines[k].strip() and len(lines[k]) - len(lines[k].lstrip()) <= len(indent_str):
                     break
             body_lines.append(lines[k])
@@ -78,7 +84,11 @@ def add_return_none(source: str) -> str:
         for bl in body_lines:
             bl_stripped = bl.strip()
             # Check for `return <value>` (not just `return` or `return None`)
-            if re.match(r'^return\s+\S', bl_stripped) and 'return None' not in bl_stripped and 'return None' not in bl_stripped:
+            if (
+                re.match(r"^return\s+\S", bl_stripped)
+                and "return None" not in bl_stripped
+                and "return None" not in bl_stripped
+            ):
                 has_return_value = True
                 break
 
@@ -87,7 +97,9 @@ def add_return_none(source: str) -> str:
             lines[i] = line.rstrip()[:-1] + " -> None:" if line.rstrip().endswith(":") else line
         else:
             # Has return value, add ignore comment
-            lines[i] = line + "  # type: ignore[no-untyped-def]" if "type: ignore" not in line else line
+            lines[i] = (
+                line + "  # type: ignore[no-untyped-def]" if "type: ignore" not in line else line
+            )
 
         i += 1
 
@@ -99,20 +111,22 @@ def fix_type_args(source: str) -> str:
     # dict -> dict[str, Any]
     source = re.sub(
         r'(?<!["\'])\bdict\b(?!\s*\[|\s*=\s*dict|\s*\)|["\'])',
-        'dict[str, Any]',
+        "dict[str, Any]",
         source,
     )
     # But fix oversubstitution - dict[str, Any][str, Any] -> dict[str, Any]
-    source = re.sub(r'\bdict\[str, Any\]\[str, Any\]', 'dict[str, Any]', source)
+    source = re.sub(r"\bdict\[str, Any\]\[str, Any\]", "dict[str, Any]", source)
 
     # tuple -> tuple[Any, ...] but only when used as bare type
-    source = re.sub(r'(?<!["\'])\btuple\b(?!\s*\[|\s*=\s*tuple|,|\)|$|["\'])', 'tuple[Any, ...]', source)
+    source = re.sub(
+        r'(?<!["\'])\btuple\b(?!\s*\[|\s*=\s*tuple|,|\)|$|["\'])', "tuple[Any, ...]", source
+    )
 
     # Callable -> Callable[..., Any]
-    source = re.sub(r'\bCallable\b(?!\s*\[)', 'Callable[..., Any]', source)
+    source = re.sub(r"\bCallable\b(?!\s*\[)", "Callable[..., Any]", source)
 
     # Queue -> Queue[Any]
-    source = re.sub(r'\basyncio\.Queue\b(?!\s*\[)', 'asyncio.Queue[Any]', source)
+    source = re.sub(r"\basyncio\.Queue\b(?!\s*\[)", "asyncio.Queue[Any]", source)
 
     return source
 

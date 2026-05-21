@@ -1,4 +1,5 @@
 """Automated mypy --strict fixer for common patterns."""
+
 import ast
 import re
 import sys
@@ -18,9 +19,9 @@ def fix_file(filepath: str) -> int:
     new_lines = []
     for i, line in enumerate(lines):
         new_lines.append(line)
-        if re.search(r'raise\s+ImportError', line):
+        if re.search(r"raise\s+ImportError", line):
             # Check if there's already a type: ignore on this line
-            if 'type: ignore' not in line:
+            if "type: ignore" not in line:
                 lines[i] = line + "  # type: ignore[unreachable]"
 
     content = "\n".join(lines)
@@ -77,7 +78,7 @@ class MyPyFixer(ast.NodeTransformer):
                 if "->" not in line and line.strip().endswith(":"):
                     # Add return type before the colon
                     indent = len(line) - len(line.lstrip())
-                    new_line = line[:len(line)-1].rstrip() + f" -> {type_str}:"
+                    new_line = line[: len(line) - 1].rstrip() + f" -> {type_str}:"
                     self.lines[i] = new_line
                     self.modified.add(i)
                     return

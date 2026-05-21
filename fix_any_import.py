@@ -1,4 +1,5 @@
 """Add 'from typing import Any' to files that use 'Any' but don't import it."""
+
 import re
 from pathlib import Path
 
@@ -13,8 +14,8 @@ def add_any_import(filepath: str) -> bool:
     if "from typing import" in content:
         # Add Any to existing typing import
         content = re.sub(
-            r'^(from typing import )(.*)$',
-            lambda m: f'{m.group(1)}{m.group(2)}, Any' if 'Any' not in m.group(2) else m.group(0),
+            r"^(from typing import )(.*)$",
+            lambda m: f"{m.group(1)}{m.group(2)}, Any" if "Any" not in m.group(2) else m.group(0),
             content,
             count=1,
             flags=re.MULTILINE,

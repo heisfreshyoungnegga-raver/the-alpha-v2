@@ -16,8 +16,8 @@
 <div class="kids-mode">
   <h1>Kids Mode</h1>
   <div class="toggle-row">
-    <label>Kids Mode</label>
-    <button class="toggle-btn" class:active={enabled} onclick={toggle}>
+    <label for="kids-toggle">Kids Mode</label>
+    <button id="kids-toggle" class="toggle-btn" class:active={enabled} onclick={toggle}>
       {enabled ? 'ON' : 'OFF'}
     </button>
   </div>

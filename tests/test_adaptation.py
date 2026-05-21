@@ -88,4 +88,5 @@ class TestMentalModelTracker:
 
     def test_mental_states_order(self):
         from src.adaptation.mental_model import MENTAL_STATES
+
         assert MENTAL_STATES == ["novice", "apprentice", "practitioner", "expert", "master"]

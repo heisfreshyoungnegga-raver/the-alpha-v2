@@ -1,5 +1,5 @@
 """Add # type: ignore[unreachable] to lines flagged by mypy."""
-import re
+
 from pathlib import Path
 
 

@@ -44,6 +44,13 @@ class AlphaStartup:
         self._ws_task: asyncio.Task[Any] | None = None
         self._http_task: asyncio.Task[Any] | None = None
 
+    @staticmethod
+    async def _safe_start(coro: Any, name: str) -> None:
+        try:
+            await coro
+        except BaseException as e:
+            logging.warning("%s server failed to start: %s", name, e)
+
     async def boot(self) -> bool:
         steps = [
             ("init_vault", self._init_vault),
@@ -126,7 +133,7 @@ class AlphaStartup:
 
     async def _init_api(self) -> bool:
         self.ws_server = WebSocketServer(self.config.api)
-        self._ws_task = asyncio.create_task(self.ws_server.start())
+        self._ws_task = asyncio.create_task(self._safe_start(self.ws_server.start(), "WebSocket"))
         self.http_server = HTTPServer(
             config=self.config.api,
             db=self.db,
@@ -135,7 +142,7 @@ class AlphaStartup:
             identity=self.identity,
             guide_orchestrator=self.guide,
         )
-        self._http_task = asyncio.create_task(self.http_server.start())
+        self._http_task = asyncio.create_task(self._safe_start(self.http_server.start(), "HTTP"))
         return True
 
     async def _start_services(self) -> bool:

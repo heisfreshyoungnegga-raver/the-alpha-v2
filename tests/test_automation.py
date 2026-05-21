@@ -40,6 +40,7 @@ class TestIntentParser:
     @pytest.mark.asyncio
     async def test_parse_open_app(self):
         from src.ai.intent import IntentParser
+
         parser = IntentParser()
         result = await parser.parse("open notepad")
         assert result["intent"] == "open_app"
@@ -48,6 +49,7 @@ class TestIntentParser:
     @pytest.mark.asyncio
     async def test_parse_time(self):
         from src.ai.intent import IntentParser
+
         parser = IntentParser()
         result = await parser.parse("what's the time")
         assert result["intent"] == "what_time"

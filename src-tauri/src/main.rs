@@ -8,7 +8,7 @@ use tray::AlphaTray;
 use tauri::Manager;
 
 #[tauri::command]
-async fn get_app_state(app: tauri::AppHandle) -> Result<String, String> {
+async fn get_app_state(_app: tauri::AppHandle) -> Result<String, String> {
     Ok("running".to_string())
 }
 

@@ -34,7 +34,7 @@ impl PythonSidecar {
         let mut reader = BufReader::new(stdout).lines();
         let err_reader = BufReader::new(stderr).lines();
 
-        let running = self.running.clone();
+        let _running = self.running.clone();
 
         tokio::spawn(async move {
             let mut err_lines = err_reader;
@@ -63,7 +63,7 @@ impl PythonSidecar {
         Ok(format!("Command sent: {}", command))
     }
 
-    pub async fn stop(&self) {
+    pub async fn _stop(&self) {
         self.running.store(false, std::sync::atomic::Ordering::SeqCst);
         let mut proc = self.process.lock().await;
         if let Some(ref mut child) = *proc {

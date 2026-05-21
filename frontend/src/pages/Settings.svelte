@@ -17,40 +17,40 @@
     <div class="settings-section">
       <h2>Voice</h2>
       <div class="setting-row">
-        <label>Wake Word</label>
-        <input type="text" value={settings.voice?.wake_word || 'hey_alpha'} disabled />
+        <label for="wake-word">Wake Word</label>
+        <input id="wake-word" type="text" value={settings.voice?.wake_word || 'hey_alpha'} disabled />
       </div>
       <div class="setting-row">
-        <label>STT Model</label>
-        <input type="text" value={settings.voice?.stt_model || ''} disabled />
+        <label for="stt-model">STT Model</label>
+        <input id="stt-model" type="text" value={settings.voice?.stt_model || ''} disabled />
       </div>
       <div class="setting-row">
-        <label>TTS Model</label>
-        <input type="text" value={settings.voice?.tts_model || ''} disabled />
+        <label for="tts-model">TTS Model</label>
+        <input id="tts-model" type="text" value={settings.voice?.tts_model || ''} disabled />
       </div>
     </div>
 
     <div class="settings-section">
       <h2>LLM</h2>
       <div class="setting-row">
-        <label>Default Provider</label>
-        <input type="text" value={settings.llm?.default_provider || 'ollama'} disabled />
+        <label for="default-provider">Default Provider</label>
+        <input id="default-provider" type="text" value={settings.llm?.default_provider || 'ollama'} disabled />
       </div>
       <div class="setting-row">
-        <label>Default Model</label>
-        <input type="text" value={settings.llm?.default_model || ''} disabled />
+        <label for="default-model">Default Model</label>
+        <input id="default-model" type="text" value={settings.llm?.default_model || ''} disabled />
       </div>
     </div>
 
     <div class="settings-section">
       <h2>Security</h2>
       <div class="setting-row">
-        <label>Vault Algorithm</label>
-        <input type="text" value={settings.security?.vault?.algorithm || ''} disabled />
+        <label for="vault-algo">Vault Algorithm</label>
+        <input id="vault-algo" type="text" value={settings.security?.vault?.algorithm || ''} disabled />
       </div>
       <div class="setting-row">
-        <label>Voice Auth Threshold</label>
-        <input type="text" value={settings.security?.identity?.voice_auth_threshold || ''} disabled />
+        <label for="auth-threshold">Voice Auth Threshold</label>
+        <input id="auth-threshold" type="text" value={settings.security?.identity?.voice_auth_threshold || ''} disabled />
       </div>
     </div>
   {:else}

@@ -1,7 +1,7 @@
 """Remove unused # type: ignore comments from specific files."""
+
 import re
 from pathlib import Path
-
 
 files_to_lines = {
     "src\\core\\import_guard.py": 59,
@@ -21,8 +21,8 @@ def remove_ignore_at_line(filepath: str, lineno: int) -> bool:
     if idx >= len(lines):
         return False
     old_line = lines[idx]
-    new_line = re.sub(r'\s*# type: ignore\[[^\]]*\](?:  # noqa: E501)?\s*', '', old_line)
-    new_line = re.sub(r'\s{2,}', ' ', new_line).strip()
+    new_line = re.sub(r"\s*# type: ignore\[[^\]]*\](?:  # noqa: E501)?\s*", "", old_line)
+    new_line = re.sub(r"\s{2,}", " ", new_line).strip()
     if new_line != old_line:
         lines[idx] = new_line
         path.write_text("\n".join(lines), encoding="utf-8")

@@ -14,4 +14,5 @@ def event_loop():
 async def cleanup():
     yield
     from src.utils.metrics import get_metrics
+
     get_metrics().reset()

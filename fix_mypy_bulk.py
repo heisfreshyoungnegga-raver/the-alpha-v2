@@ -1,4 +1,5 @@
 """Bulk fixer for common mypy --strict errors."""
+
 import re
 from pathlib import Path
 
@@ -12,7 +13,7 @@ def fix_file(path: Path) -> int:
     # 1. Fix `raise ImportError(...)` -> add `# type: ignore[unreachable]`
     new_lines = []
     for line in lines:
-        if re.search(r'raise\s+ImportError', line) and 'type: ignore' not in line:
+        if re.search(r"raise\s+ImportError", line) and "type: ignore" not in line:
             line = line.rstrip() + "  # type: ignore[unreachable]"
             changed = True
         new_lines.append(line)
@@ -21,12 +22,18 @@ def fix_file(path: Path) -> int:
     # 2. Fix `import somemodule` for known untyped libs -> add `# type: ignore[import-untyped]`
     # Check each import line
     for i, line in enumerate(lines):
-        m = re.match(r'^(import\s+(pywinauto|onnxruntime|sounddevice|pygetwindow|pyautogui|aiosqlite|playwright|pynput))', line)
-        if m and 'type: ignore' not in line:
+        m = re.match(
+            r"^(import\s+(pywinauto|onnxruntime|sounddevice|pygetwindow|pyautogui|aiosqlite|playwright|pynput))",
+            line,
+        )
+        if m and "type: ignore" not in line:
             lines[i] = line.rstrip() + "  # type: ignore[import-untyped]"
             changed = True
-        m2 = re.match(r'^(from\s+(pywinauto|onnxruntime|sounddevice|pygetwindow|pyautogui|aiosqlite|playwright|pynput)\s+import)', line)
-        if m2 and 'type: ignore' not in line:
+        m2 = re.match(
+            r"^(from\s+(pywinauto|onnxruntime|sounddevice|pygetwindow|pyautogui|aiosqlite|playwright|pynput)\s+import)",
+            line,
+        )
+        if m2 and "type: ignore" not in line:
             lines[i] = line.rstrip() + "  # type: ignore[import-untyped]"
             changed = True
 
@@ -36,7 +43,7 @@ def fix_file(path: Path) -> int:
         if stripped.startswith("def __init__") and "->" not in stripped:
             # Find the colon at end and add -> None
             if stripped.endswith(":"):
-                indent = line[:len(line) - len(line.lstrip())]
+                indent = line[: len(line) - len(line.lstrip())]
                 lines[i] = indent + stripped[:-1] + " -> None:"
                 changed = True
 

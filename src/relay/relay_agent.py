@@ -2,6 +2,7 @@ import time
 import uuid
 from typing import Any
 
+from src.ai.intent import IntentParser
 from src.relay.bundle import SessionBundle
 from src.relay.context_builder import RelayContextBuilder
 from src.relay.message_interceptor import MessageInterceptor
@@ -29,6 +30,7 @@ class RelayAgent:
         self._llm_router = llm_router
         self._voice = voice
         self._automation = automation
+        self._parser = IntentParser()
         self._state_extractor = StateExtractor(config, db, vault)
         self._context_builder = RelayContextBuilder(db, vault)
         self._interceptor = MessageInterceptor(db, vault)
@@ -93,12 +95,9 @@ class RelayAgent:
         await self._update_session_count()
 
         automation_result = None
-        if hasattr(self, "_automation") and self._automation:
-            from src.ai.intent import IntentParser
-
-            parser = IntentParser()
-            parsed = await parser.classify(text)
-            if parsed["intent"] not in ("unknown", "help", "what_time", "what_date"):
+        if self._automation:
+            parsed = await self._parser.classify(text)
+            if parsed["intent"] not in ("unknown", "help"):
                 automation_result = await self._automation.execute(
                     parsed["intent"],
                     parsed,
