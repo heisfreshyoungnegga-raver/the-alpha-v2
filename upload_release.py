@@ -1,6 +1,4 @@
 import requests
-
-token = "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"
 owner = "heisfreshyoungnegga-raver"
 repo = "the-alpha-v2"
 file_path = r"C:\Users\BLUE\Desktop\THE ALPHA v.2\src-tauri\target\release\bundle\nsis\THE ALPHA_2.0.0_x64-setup.exe"
