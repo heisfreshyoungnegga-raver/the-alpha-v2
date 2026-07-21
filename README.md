@@ -4,7 +4,7 @@ Voice-controlled AI automation assistant with native desktop integration.
 
 ## Architecture
 
-- **Python Core** — Async event-driven backend (voice, AI, automation, memory, security)
+- **Python Core(PHP)** — Async event-driven backend (voice, AI, automation, memory, security)
 - **Svelte Frontend** — Native UI inside Tauri webview
 - **Tauri v2** — Native shell (system tray, global hotkeys, auto-start, sidecar process manager)
 
